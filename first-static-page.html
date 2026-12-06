@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我用 Codex 做出 march，把檔案傳到 GitHub，再用 GitHub Pages 發布自己的第一個靜態網頁。">
+  <title>建立自己第一個靜態網頁｜march</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="march 首頁">march</a>
+    <nav aria-label="主選單"><a href="index.html#posts">文章目錄</a></nav>
+  </header>
+  <main class="reading">
+    <article>
+      <header class="article-head">
+        <p class="byline"><time datetime="2026-12-06">2026.12.06</time>　march</p>
+        <h1>建立自己第一個靜態網頁</h1>
+      </header>
+      <p>做 march 的時候，我跟 AI 討論了很久，到底要用哪一種虛擬主機。我對網站上線的印象，還停在要先租一個空間，再把網頁傳上去。可是我現在想做的事情很簡單，就是把自己對 AI 的想法和實作寫成文章，給別人一個網址，點進去就能看。這樣也要租主機嗎？</p>
+      <p>我先用 Codex 把網站做出來。我告訴它，網站叫 march，首頁要有文章目錄，第一篇就寫我為什麼想開這個站。Codex 幫我做出首頁、文章頁，還有一個管字體和排版的檔案。這就是這次用到的 HTML 和 CSS。三個檔案放在電腦裡，我已經可以自己點開，從首頁讀到第一篇文章。</p>
+      <p>接下來才是我原本卡住的地方。AI 推薦我用 GitHub Pages，理由很實際。像 march 這樣的靜態網站，做好這三個檔案就可以發布。檔案既然可以放在 GitHub，我也可以直接用它提供的網址讓人閱讀，省下另外找主機、租空間的事。</p>
+      <p>我實際做的時候，就是打開瀏覽器，在 GitHub 建了一個叫 march 的專案，把三個檔案傳上去。然後進到專案設定，找到一個叫 Pages 的選項，告訴 GitHub 要從哪裡發布。原來我之前一直在問的 GitHub Pages，用起來就是在這裡設定。GitHub 幫我存檔案，GitHub Pages 是它內建的網站服務，這兩個名字我覺得值得分開講，因為我當時就是做到這一步，才弄清楚上傳檔案和網站上線之間還差了什麼。</p>
+      <p>等發布完成，我打開 march 的公開網址，首頁和文章都能看了。後來加上訪客計數器，我又把改好的檔案傳了一次。網址還是原來那個，這次往下滑，頁尾多了一行「累積來訪次數 1」。以後再寫一篇 AI 實作，我也知道要怎麼讓讀者在同一個網址看到了。</p>
+    </article>
+    <a class="back" href="index.html#posts">← 回文章目錄</a>
+  </main>
+  <script>
+    var sc_project = 13379850;
+    var sc_invisible = 1;
+    var sc_security = "bc4e22bc";
+  </script>
+  <script src="https://statcounter.com/counter/counter.js"></script>
+  <noscript><img class="statcounter" src="https://c.statcounter.com/13379850/0/bc4e22bc/1/"
+    alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript>
+</body>
+</html>
