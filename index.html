@@ -6,6 +6,25 @@
   <meta name="description" content="march 的 AI 想法與實作筆記。">
   <title>march｜AI 實作筆記</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .post-search { margin: 22px 0 8px; }
+    .post-search label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+    .post-search input {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+    }
+    .post-search input:focus-visible { outline: 3px solid #9d501a; outline-offset: 3px; }
+    #posts .entry[hidden] { display: none; }
+    .search-empty { margin: 24px 0; font-size: 16px; line-height: 1.85; }
+  </style>
 </head>
 <body>
   <header class="mast">
@@ -22,6 +41,11 @@
     </section>
     <section id="posts" aria-labelledby="posts-title">
       <h2 class="section-title" id="posts-title">文章目錄</h2>
+      <div class="post-search" role="search">
+        <label for="post-search">搜尋文章</label>
+        <input id="post-search" type="search" placeholder="輸入關鍵字，搜尋標題與摘要" aria-controls="posts" autocomplete="off">
+      </div>
+      <p id="search-empty" class="search-empty" role="status" aria-live="polite" hidden>找不到符合的文章</p>
       <a class="entry" href="statcounter-visits.html">
         <time datetime="2026-12-06">2026.12.06</time>
         <div>
@@ -61,5 +85,31 @@
         alt="Statcounter 來訪計數器" referrerpolicy="no-referrer-when-downgrade"></a></noscript>
     </p>
   </footer>
+
+  <script>
+    (() => {
+      const searchInput = document.getElementById('post-search');
+      const emptyMessage = document.getElementById('search-empty');
+      const articles = Array.from(document.querySelectorAll('#posts .entry'), (entry) => ({
+        entry,
+        title: entry.querySelector('h3').textContent.toLowerCase(),
+        summary: entry.querySelector('p').textContent.toLowerCase()
+      }));
+
+      function filterArticles() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let matches = 0;
+        articles.forEach(({ entry, title, summary }) => {
+          const visible = title.includes(keyword) || summary.includes(keyword);
+          entry.hidden = !visible;
+          if (visible) matches += 1;
+        });
+        emptyMessage.hidden = matches > 0;
+      }
+
+      searchInput.addEventListener('input', filterArticles);
+      filterArticles();
+    })();
+  </script>
 </body>
 </html>
