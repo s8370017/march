@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #1e372f;
+  --paper: #fbfaf5;
+  --line: #b8c1b3;
+  --serif: "Instrument Serif", Georgia, "Noto Serif TC", "PMingLiU", serif;
+}
+body {
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 90px) 64px;
+  max-width: 1300px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "DM Sans", "Microsoft JhengHei", sans-serif;
+}
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible { outline: 3px solid #9d501a; outline-offset: 4px; }
+.mast {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+}
+.brand { font: italic bold 30px var(--serif); text-decoration: none; }
+nav a, .back { font-size: 15px; font-weight: 600; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #dfe9d6;
+  display: flex;
+  align-items: center;
+  min-height: clamp(260px, 31vw, 390px);
+  margin: 20px 0 44px;
+  padding: clamp(24px, 5vw, 72px);
+}
+.cover-copy { position: relative; z-index: 1; }
+.cover h1 {
+  font: normal clamp(84px, 13vw, 174px)/.95 var(--serif);
+  letter-spacing: -.085em;
+  margin: 0 0 22px;
+}
+.cover h1 span { color: #ac512f; }
+.cover p { margin: 0; font-size: clamp(16px, 2vw, 23px); letter-spacing: .12em; }
+.paper-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 41%;
+  overflow: hidden;
+  background: repeating-linear-gradient(0deg, transparent 0 18px, #809b7325 18px 19px);
+}
+.paper-art i, .paper-art b {
+  position: absolute;
+  width: 72%;
+  height: 108%;
+  top: 20%;
+  left: 15%;
+  transform: rotate(-23deg);
+  border: 1px solid #465e46;
+  background: #a3b9a0;
+}
+.paper-art b {
+  left: 30%;
+  top: 28%;
+  background: repeating-linear-gradient(0deg, #f7f2dd 0 18px, #bac0a7 18px 19px);
+  border-left: 12px solid #cc744e;
+}
+.section-title {
+  font: bold 19px var(--serif);
+  letter-spacing: .08em;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+  margin: 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(105px, 17%) 1fr auto;
+  align-items: baseline;
+  gap: 22px;
+  padding: 30px 4px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+time { font: 14px "IBM Plex Mono", Consolas, monospace; color: #4c6255; }
+.entry h3 { font: bold clamp(23px, 3vw, 34px)/1.4 var(--serif); margin: 0; }
+.entry p { font-size: 16px; line-height: 1.85; margin: 8px 0 0; max-width: 42em; }
+.entry:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+.arrow { color: #984927; font-size: 30px; }
+.reading { max-width: 700px; margin: 56px auto 0; }
+.article-head { border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.article-head h1 { font: bold clamp(32px, 5vw, 52px)/1.35 var(--serif); margin: 10px 0 24px; }
+.byline { color: #4c6255; font-size: 14px; }
+article > p { font-size: 18px; line-height: 1.95; margin: 0 0 1.25em; }
+.back { display: inline-block; margin-top: 12px; }
+@media (max-width: 620px) {
+  .mast { min-height: 60px; }
+  .cover { margin-bottom: 30px; min-height: 210px; }
+  .cover h1 { font-size: clamp(65px, 19vw, 108px); }
+  .paper-art { width: 26%; }
+  .entry { grid-template-columns: 1fr auto; gap: 9px; padding: 20px 0; }
+  .entry time { grid-column: 1 / -1; }
+  .reading { margin-top: 32px; }
+}
