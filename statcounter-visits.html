@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我替 march 加上 Statcounter，再用 Chrome 和 Edge 各開一次首頁，看看來訪次數和頁面瀏覽次數怎麼算。">
+  <title>用 Statcounter 幫網站加入訪客計數器｜march</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="march 首頁">march</a>
+    <nav aria-label="主選單"><a href="index.html#posts">文章目錄</a></nav>
+  </header>
+  <main class="reading">
+    <article>
+      <header class="article-head">
+        <p class="byline"><time datetime="2026-12-06">2026.12.06</time>　march</p>
+        <h1>用 Statcounter 幫網站加入訪客計數器</h1>
+      </header>
+      <p>march 上線以後，別人只要有網址就能來看。可是我寫完一篇文章，過幾天再打開首頁，要怎麼知道這幾天有人來過？這就是我覺得訪客計數器很重要的原因。我希望在文章目錄下面放一個數字，自己回來看得到，讀者也看得到。</p>
+      <p>我先問 Codex，這樣需要資料庫嗎？我的想法很簡單，今天有人來，明天還要接著算，總得有個地方記住昨天的數字吧。後來我選了 Statcounter 的免費方案。它給我一小段 JavaScript，放進網頁的 HTML 裡。有人打開網頁，瀏覽器就會連到 Statcounter，由它幫我記，我也省了自己管資料庫的事。</p>
+      <p>設定時，我選了 Visible Counter，讓數字顯示在首頁，再選 Visit Counter，從 0 開始算來訪次數。我把程式碼交給 Codex，也請它把文章頁加進統計，這樣別人直接點文章連結進來也算一趟。我把改好的檔案上傳到 GitHub，打開 march，文章目錄下方果然多了一行「累積來訪次數 1」。</p>
+      <p>後來我在 Chrome 裡看到首頁的數字先是 2，再看又變成 1。我心裡想，既然叫「累積」，怎麼還會變少？我進 Statcounter 後台一看，頁面瀏覽次數（Page Views）是 13，來訪次數（Sessions）是 1，訪客數（Visitors）也是 1。這三個數字可以同時成立。就像我打開首頁，點進文章，再回首頁，每打開一頁都可以算一次瀏覽，但從頭到尾，我只來了一趟。</p>
+      <p>我又用同一台電腦，換成 Edge 打開 march，再回後台看。這次頁面瀏覽次數從 13 變成 14，來訪次數從 1 變成 2，連訪客數也從 1 變成 2。明明兩次都是我，Chrome 和 Edge 卻各自保有自己的瀏覽紀錄和 Cookie，Statcounter 可以把我認成兩位訪客。</p>
+      <p>這次測試讓我弄懂了首頁該看哪個數字。「累積來訪次數」看的是大家來了幾趟；想知道這幾趟一共看了幾頁，再到後台看 Page Views。至於一開始看到的 2 怎麼又變成 1，這兩次後台紀錄還解釋不了。我能確定的是，換成 Edge 的那一趟，Statcounter 確實有記到。</p>
+    </article>
+    <a class="back" href="index.html#posts">← 回文章目錄</a>
+  </main>
+  <script>
+    var sc_project = 13379850;
+    var sc_invisible = 1;
+    var sc_security = "bc4e22bc";
+  </script>
+  <script src="https://statcounter.com/counter/counter.js"></script>
+  <noscript><img class="statcounter" src="https://c.statcounter.com/13379850/0/bc4e22bc/1/"
+    alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript>
+</body>
+</html>
