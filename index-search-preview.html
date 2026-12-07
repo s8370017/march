@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我在 march 網站的首頁加了一個搜尋框。輸入關鍵字，文章列表就會即時顯示標題或摘要符合的文章。">
+  <title>在網站加上文章搜尋功能｜march</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article > h2 {
+      font: bold clamp(23px, 3vw, 30px)/1.5 var(--serif);
+      margin: 1.6em 0 .75em;
+    }
+    .article-figure { margin: 32px 0; }
+    .article-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+    }
+    .article-figure figcaption {
+      margin-top: 12px;
+      color: #4c6255;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="march 首頁">march</a>
+    <nav aria-label="主選單"><a href="index.html#posts">文章目錄</a></nav>
+  </header>
+  <main class="reading">
+    <article>
+      <header class="article-head">
+        <p class="byline"><time datetime="2026-12-07">2026.12.07</time>　march</p>
+        <h1>在網站加上文章搜尋功能</h1>
+      </header>
+      <p>我在 march 網站的首頁加了一個搜尋框。輸入關鍵字，文章列表就會即時顯示標題或摘要符合的文章。</p>
+
+      <h2>本來要做待辦清單，怎麼變成文章搜尋？</h2>
+      <p>事情是從一支英文 YouTube 影片開始的。影片在教怎麼做一個待辦清單，我本來也打算跟著做一遍。可是想了一下，march 是我放文章和實作筆記的地方，待辦清單做出來，要放在網站上哪裡？我自己會用到嗎？</p>
+      <p><a href="https://www.youtube.com/watch?v=91A4248xzr4">英文 YouTube 待辦清單教學</a></p>
+      <p>後來我跟 Codex 討論，決定把這次練習改成首頁的文章搜尋。現在文章才幾篇，往下滑就看得到。可是我打算繼續寫，也會把一些新技術的實作慢慢加進來。到時候想回頭找一篇自己記得的文章，直接打關鍵字就方便多了。網站上的搜尋框就是這樣來的。</p>
+      <figure class="article-figure">
+        <img src="images/article-search/search-result.png" width="1695" height="450" alt="首頁搜尋框輸入計數器後，文章列表顯示 Statcounter 文章。">
+        <figcaption>在首頁輸入「計數器」，就能找到那篇 Statcounter 文章。</figcaption>
+      </figure>
+
+      <h2>這次我想練的是怎麼在 VS Code 裡下指令</h2>
+      <p>我想試試看，自己開著專案，在 VS Code 右邊的 Codex 下指令，一步一步把功能做出來。這比較接近我想練的 Vibe Coding。我先請它找出文章目錄在哪裡，跟它討論搜尋框放哪裡順手，再請它做一份預覽。我自己用瀏覽器打開來試，輸入關鍵字、試一個找不到的字，再清空，看原來的文章會不會全部回來。</p>
+      <figure class="article-figure">
+        <img src="images/article-search/codex-search-plan.png" width="430" height="529" alt="Codex 說明文章目錄的位置，建議將搜尋框放在文章目錄標題下方、第一篇文章上方。">
+        <figcaption>我先請右側的 Codex 找出文章目錄，說明搜尋框可以放在哪裡。</figcaption>
+      </figure>
+      <p>我一開始先在 VS Code 安裝 Codex 擴充套件。後面要連 GitHub 時，VS Code 找不到 Git。這時候我就覺得，AI 很像以前玩遊戲時手邊那本攻略，還是一本可以追問的攻略。我可以把錯誤畫面貼給它，問它我現在卡在哪裡、下一步要按哪個。對我這個 VS Code 小白來說，光是有人能把「接下來怎麼做」講清楚，就差很多。要不然隨便哪一步卡住，我可能就先擱著了。</p>
+
+      <h2>從做出功能到上線，我第一次在 VS Code 走完整個流程</h2>
+      <p>預覽測過之後，我把搜尋功能加回正式首頁。我在 VS Code 裡只選了這次要更新的 index.html，做了 Commit，再用 Push 把它送到 GitHub。等 GitHub Pages 發布完成，我回到網站確認，正式首頁也能搜文章了。</p>
+      <figure class="article-figure">
+        <img src="images/article-search/stage-index.png" width="438" height="230" alt="VS Code 的 Staged Changes 只有 index.html，其餘三個檔案仍在 Changes。">
+        <figcaption>提交前，我在 VS Code 確認這次選進去的只有 index.html。</figcaption>
+      </figure>
+      <p>前幾篇文章我都是自己到 GitHub 網頁手動上傳檔案。這次從裝擴充套件、下指令、測試，到把程式推上 GitHub，我第一次在 VS Code 走完這個閉環。下回我看到一個有意思的技術，就可以先想它放進自己的網站有沒有用。有用的話，我已經知道怎麼從一個想法做到網頁上，再自己把它發出去。</p>
+    </article>
+    <a class="back" href="index.html#posts">← 回文章目錄</a>
+  </main>
+</body>
+</html>
